@@ -222,3 +222,38 @@ button { font: inherit; }
   border-color: var(--accent);
   transform: translateY(-1px);
 }
+
+
+/* Final enforced sizing for About social shortcuts */
+#about .about-content .about-social-links {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin-top: 12px !important;
+}
+#about .about-content .about-social-links a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 22px !important;
+  width: 22px !important;
+  min-width: 22px !important;
+  max-width: 22px !important;
+  height: 22px !important;
+  min-height: 22px !important;
+  max-height: 22px !important;
+  padding: 0 !important;
+  border-radius: 5px !important;
+  background: #151515 !important;
+  border: 1px solid #292929 !important;
+}
+#about .about-content .about-social-links img {
+  display: block !important;
+  width: 10px !important;
+  min-width: 10px !important;
+  max-width: 10px !important;
+  height: 10px !important;
+  min-height: 10px !important;
+  max-height: 10px !important;
+  object-fit: contain !important;
+}
