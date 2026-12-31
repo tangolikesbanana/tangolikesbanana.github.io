@@ -257,3 +257,23 @@ button { font: inherit; }
   max-height: 10px !important;
   object-fit: contain !important;
 }
+
+
+/* Slightly larger About social links */
+#about .about-content .about-social-links a {
+  flex-basis: 32px !important;
+  width: 32px !important;
+  min-width: 32px !important;
+  max-width: 32px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+}
+#about .about-content .about-social-links img {
+  width: 16px !important;
+  min-width: 16px !important;
+  max-width: 16px !important;
+  height: 16px !important;
+  min-height: 16px !important;
+  max-height: 16px !important;
+}
