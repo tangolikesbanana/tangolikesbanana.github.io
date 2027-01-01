@@ -318,3 +318,71 @@ button { font: inherit; }
 .video-visual { background: #090909; }
 .project-video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .video-visual .visual-label, .video-visual .visual-corner { pointer-events: none; }
+
+
+/* Roblox development gets its own systems-focused presentation, separate from VFX studies. */
+.project-card--roblox .combat-preview {
+  min-height: 310px;
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(200,255,61,.09), transparent 58%),
+    linear-gradient(145deg, #191b16, #0d0e0c 72%);
+  border: 1px solid rgba(200,255,61,.28);
+}
+.combat-preview-heading,
+.combat-preview-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: rgba(200,255,61,.72);
+  font: 9px var(--mono);
+  letter-spacing: .09em;
+}
+.combat-video-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+}
+.combat-video-panel {
+  position: relative;
+  min-width: 0;
+  min-height: 190px;
+  overflow: hidden;
+  background: #080908;
+  border: 1px solid rgba(255,255,255,.12);
+}
+.combat-video-panel .project-video {
+  position: absolute;
+  inset: 0;
+}
+.combat-clip-label {
+  position: absolute;
+  z-index: 2;
+  left: 10px;
+  bottom: 9px;
+  padding: 6px 8px;
+  color: #e9f5d1;
+  background: rgba(8,9,7,.78);
+  border: 1px solid rgba(200,255,61,.35);
+  font: 8px var(--mono);
+  letter-spacing: .08em;
+}
+.combat-preview-footer {
+  color: #777d6b;
+}
+.project-card--roblox .project-type {
+  color: #d4ff70;
+}
+@media (max-width: 760px) {
+  .project-card--roblox .combat-preview { min-height: 260px; padding: 10px; gap: 9px; }
+  .combat-video-grid { gap: 7px; }
+  .combat-video-panel { min-height: 160px; }
+  .combat-preview-heading, .combat-preview-footer { font-size: 7px; }
+  .combat-clip-label { left: 6px; bottom: 6px; font-size: 7px; }
+}
