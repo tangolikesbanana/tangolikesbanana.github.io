@@ -294,3 +294,15 @@ button { font: inherit; }
     background: rgba(8, 8, 8, .94);
   }
 }
+
+
+/* Profile photo in the About section */
+.about-profile-photo {
+  display: block;
+  width: clamp(120px, 15vw, 180px);
+  height: clamp(120px, 15vw, 180px);
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
