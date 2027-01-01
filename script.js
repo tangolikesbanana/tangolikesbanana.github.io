@@ -74,3 +74,24 @@ if ("IntersectionObserver" in window) {
     video.play().catch(() => {});
   });
 }
+
+
+// Play service example clips only while their service row is being previewed.
+document.querySelectorAll(".service-row").forEach((row) => {
+  const previews = row.querySelectorAll(".service-example-video");
+  const playPreviews = () => {
+    previews.forEach((video) => {
+      if (video.readyState === 0) video.load();
+      const playback = video.play();
+      if (playback && typeof playback.catch === "function") playback.catch(() => {});
+    });
+  };
+  const pausePreviews = () => previews.forEach((video) => video.pause());
+
+  row.addEventListener("mouseenter", playPreviews);
+  row.addEventListener("mouseleave", pausePreviews);
+  row.addEventListener("focusin", playPreviews);
+  row.addEventListener("focusout", (event) => {
+    if (!row.contains(event.relatedTarget)) pausePreviews();
+  });
+});
