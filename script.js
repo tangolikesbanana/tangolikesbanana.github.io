@@ -44,20 +44,33 @@ updateProgress();
 document.querySelector("#year").textContent = new Date().getFullYear();
 
 
-// Autoplay VFX clips only while they are visible on screen.
+// Autoplay VFX clips while they are in or near the viewport.
 const projectVideos = document.querySelectorAll(".project-video");
+
 if ("IntersectionObserver" in window) {
   const videoObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       const video = entry.target;
       if (entry.isIntersecting) {
-        video.play().catch(() => {});
+        // Explicitly start loading when the clip approaches the viewport.
+        if (video.readyState === 0) video.load();
+        const playback = video.play();
+        if (playback && typeof playback.catch === "function") {
+          playback.catch((error) => {
+            // Keep the page usable if the browser blocks autoplay.
+            console.warn("VFX video could not autoplay:", error);
+          });
+        }
       } else {
         video.pause();
       }
     });
-  }, { threshold: 0.55 });
+  }, { threshold: 0.15, rootMargin: "100px 0px" });
+
   projectVideos.forEach((video) => videoObserver.observe(video));
 } else {
-  projectVideos.forEach((video) => video.play().catch(() => {}));
+  projectVideos.forEach((video) => {
+    video.load();
+    video.play().catch(() => {});
+  });
 }
