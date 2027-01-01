@@ -386,3 +386,83 @@ button { font: inherit; }
   .combat-preview-heading, .combat-preview-footer { font-size: 7px; }
   .combat-clip-label { left: 6px; bottom: 6px; font-size: 7px; }
 }
+
+
+/* Expand each service row to reveal its related work on hover or keyboard focus. */
+.service-row {
+  align-items: start;
+}
+.service-content { min-width: 0; }
+.service-content h3 { margin-top: 0; }
+.service-examples {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translateY(-7px);
+  transition: max-height .45s ease, opacity .3s ease, transform .35s ease, margin .35s ease;
+  margin-top: 0;
+}
+.service-row:hover .service-examples,
+.service-row:focus .service-examples,
+.service-row:focus-within .service-examples {
+  max-height: 260px;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  margin-top: 22px;
+}
+.examples-label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--accent);
+  font: 9px var(--mono);
+  letter-spacing: .1em;
+}
+.service-example-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.service-example-grid--roblox {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 520px;
+}
+.service-example {
+  display: block;
+  position: relative;
+  min-width: 0;
+  height: 112px;
+  overflow: hidden;
+  background: #090909;
+  border: 1px solid var(--line);
+}
+.service-example-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+.service-example:hover .service-example-video { transform: scale(1.04); }
+.service-example > span {
+  position: absolute;
+  left: 8px;
+  bottom: 7px;
+  padding: 5px 7px;
+  color: #f2f0ec;
+  background: rgba(8,8,8,.78);
+  font: 8px var(--mono);
+  letter-spacing: .05em;
+}
+.service-row--vfx .examples-label { color: #c8ff3d; }
+.service-row--roblox .examples-label { color: #d4ff70; }
+.service-examples--link .service-social-link { margin-top: 0; }
+@media (max-width: 760px) {
+  .service-row:hover .service-examples,
+  .service-row:focus .service-examples,
+  .service-row:focus-within .service-examples { max-height: 420px; }
+  .service-example-grid { grid-template-columns: 1fr 1fr; }
+  .service-example-grid .service-example:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .service-example { height: 100px; }
+}
