@@ -42,3 +42,22 @@ updateProgress();
 
 // Keep the footer year current.
 document.querySelector("#year").textContent = new Date().getFullYear();
+
+
+// Autoplay VFX clips only while they are visible on screen.
+const projectVideos = document.querySelectorAll(".project-video");
+if ("IntersectionObserver" in window) {
+  const videoObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const video = entry.target;
+      if (entry.isIntersecting) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+  }, { threshold: 0.55 });
+  projectVideos.forEach((video) => videoObserver.observe(video));
+} else {
+  projectVideos.forEach((video) => video.play().catch(() => {}));
+}
